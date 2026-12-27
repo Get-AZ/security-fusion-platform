@@ -69,3 +69,38 @@ security-fusion-platform/
 ├── pyproject.toml
 ├── README.md
 └── requirements.lock.txt
+_Local-only directories (`.venv/'', `.pytest_cache/'', `__pycache__/`) are excluded via `.gitignore`._
+
+## Verification & Release (`v1.0.0`)
+
+* **Release tag:** [`v1.0.0`](https://github.com/Get-AZ/security-fusion-platform/releases/tag/v1.0.0) on `main` (commissioning commit `e7a3d6c`, hygiene commit `3015524`).
+* **Test baseline:** `8/8` `pytest` tests passing (`0.34s`-`0.36s`) across contracts, replay idempotency, SQLite WAL spooling, queue transitions, and HMAC-SHA256 export verification.
+* **Live soak proof:** `artifacts/soak/soak_run.log`, `artifacts/soak/soak_repeat_run.log`, `artifacts/soak/consumer_lag.txt`, and `artifacts/soak/consumer_lag_repeat.txt` (`LAG = 0` at offset `40`, `newly_created=0`; PostgreSQL steady at `processed_events=6`, `alerts=3`, `audit_log=3`).
+
+| Stage | Result | Evidence |
+| --- | --- | --- |
+| Repeat soak & replay | PASS | 7 new messages consumed; `newly_created=0`; DB counts unchanged (`artifacts/soak/soak_repeat_run.log`) |
+| Consumer lag check | PASS | `CURRENT-OFFSET 40`, `LOG-END-OFFSET 40`, `LAG 0` on `fusion.events.v1:0` (`artifacts/soak/consumer_lag_repeat.txt`) |
+| Fusion stack teardown | PASS | `fusion-kafka`, `fusion-postgres`, and `security-fusion-platform_default` removed |
+| Peer DB restoration | PASS | `community-ops-pg` restored (`0.0.0.0:5432->5432/tcp`) |
+
+## Quick Start
+
+### 1. Run Local Test Suite
+
+```powershell
+Set-Location "$env:USERPROFILE\Desktop\security-fusion-platform"
+$env:PYTHONPATH = "."
+.\.venv\Scripts\pytest.exe -v
+```
+
+### 2. Run Two-Site Soak & Replay Verification
+
+Follow [Operator Runbook](https://github.com/Get-AZ/security-fusion-platform/blob/v1.0.0/docs/operator_runbook.md) to bring up Kafka and PostgreSQL, execute `scripts/run_two_site_soak.py`, confirm `newly_created=0` and `LAG = 0`, tear down the fusion containers, and verify `community-ops-pg` remains healthy on port `5432`.
+
+## Operational & Commissioning Docs
+
+* [Acceptance Matrix](https://github.com/Get-AZ/security-fusion-platform/blob/v1.0.0/commissioning/acceptance_matrix.md) - Commissioning sign-off gates and pass/fail criteria
+* [Operator Runbook](https://github.com/Get-AZ/security-fusion-platform/blob/v1.0.0/docs/operator_runbook.md) - Startup, soak execution, teardown, and port `5432` recovery procedures
+* [Site B WAN Outage Postmortem](https://github.com/Get-AZ/security-fusion-platform/blob/v1.0.0/docs/postmortem_site_b_wan_outage.md) - Outage timeline, WAL spooling behavior, and replay guarantees
+* [Adapter Spec](https://github.com/Get-AZ/security-fusion-platform/blob/v1.0.0/commissioning/adapter_spec.md) & [Sizing Model](https://github.com/Get-AZ/security-fusion-platform/blob/v1.0.0/commissioning/sizing_model.py) - Ingestion contracts and capacity scaling helpers
