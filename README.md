@@ -69,7 +69,8 @@ security-fusion-platform/
 ├── pyproject.toml
 ├── README.md
 └── requirements.lock.txt
-```n
+```
+
 _Local-only directories (`.venv/', `.pytest_cache/', `__pycache__/`) are excluded via `.gitignore`._
 
 ## Verification & Release (`v1.0.0`)
