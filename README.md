@@ -1,7 +1,4 @@
-Set-Location "$env:USERPROFILE\Desktop\security-fusion-platform"
-$utf8NoBom = New-Object System.Text.UTF8Encoding $false
 
-$readme = @'
 # security-fusion-platform
 
 Deterministic multi-site security fusion platform correlating access-control and staged vision telemetry over Kafka, PostgreSQL, and SQLite WAL edge spooling. Enforces Pydantic v2 and JSON Schema contracts, `FEED_STALE` gap isolation, database-gated idempotent replays, and a persistent analyst queue state machine with HMAC-SHA256 evidence exports.
