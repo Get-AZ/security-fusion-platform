@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://security-fusion-platform.local/schemas/fusion_event_v1.json",
+  "title": "FusionEventV1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "site_id",
+    "area_id",
+    "source_id",
+    "kind",
+    "event_ts",
+    "ingested_ts",
+    "source_health",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
+    "site_id": { "type": "string", "minLength": 1 },
+    "area_id": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string", "minLength": 1 },
+    "kind": { "type": "string", "enum": ["access_control", "heartbeat", "video_detection"] },
+    "source_seq": { "type": ["integer", "null"], "minimum": 0 },
+    "event_ts": { "type": "string", "format": "date-time" },
+    "ingested_ts": { "type": "string", "format": "date-time" },
+    "source_health": { "type": "string", "enum": ["ok", "degraded", "stale"] },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": false
+}
