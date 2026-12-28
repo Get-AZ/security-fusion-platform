@@ -33,6 +33,20 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f pyproject.toml ]; then pip install -e ".[test]" || pip install -e . || true; fi
           pip install pytest pydantic confluent-kafka "psycopg[binary]"
+      - name: Apply database schema
+        env:
+          DATABASE_URL: postgresql://fusion:fusion_password@127.0.0.1:5432/fusion_test
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import psycopg
+
+          sql = Path("db/schema.sql").read_text(encoding="utf-8")
+          with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
+              conn.execute(sql)
+          print("Applied db/schema.sql successfully")
+          PY
       - name: Run pytest
         env:
           PYTHONPATH: .
