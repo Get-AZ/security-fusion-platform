@@ -3,15 +3,16 @@ import pytest
 
 psycopg = pytest.importorskip("psycopg")
 
-from fusion_engine.models import FusedAlertDraft, FusionEventV1
+from contracts.fusion_event_v1 import EventKind, FusionEventV1
 from fusion_engine.repository import FusionRepository
+from fusion_engine.rules import FusedAlertDraft
 
 
 def _build_event() -> FusionEventV1:
     return FusionEventV1(
         site_id="site-gardena-1",
         source_id="pacs-door-1",
-        kind="pacs_event",
+        kind=EventKind.PACS_EVENT,
         source_seq=101,
         event_ts="2026-12-28T10:00:00Z",
         ingested_ts="2026-12-28T10:00:01Z",
