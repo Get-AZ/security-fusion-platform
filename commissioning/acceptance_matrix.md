@@ -29,3 +29,7 @@
 - Peak Consumer Lag: `PENDING_RUN`
 - Drain Time to Zero: `PENDING_RUN`
 - External Adapter Reviewer Score: `PENDING_RUN`
+
+## Local PostgreSQL 16 Verification (Port 55432)
+- Verified all 26/26 pytest cases (including `test_v1_10_postgres_smoke.py`, `test_v1_14_repository_schema_integration.py`, `test_v1_15_repository_methods_integration.py`, and `test_v1_16_audit_and_evidence_idempotency.py`) in 0.47s against ephemeral `postgres:16-alpine` on `127.0.0.1:55432` after applying `db/schema.sql`.
+- Baseline CI remains `52282120107` on `v1.19.1` (`bca494f`); `PENDING_RUN` items remain open for staging soak lag and external adapter review.
