@@ -93,7 +93,7 @@ def normalize_pacs_event(raw: dict[str, object]) -> FusionEventV1:
     }
     return FusionEventV1.model_validate(
         {
-            "schema_version": record.get("schema_version", "v1"),
+            "schema_version": record.get("schema_version") or "1.0.0",
             "site_id": record["site_id"],
             "area_id": record.get("area_id", "edge-ops"),
             "source_id": record["source_id"],

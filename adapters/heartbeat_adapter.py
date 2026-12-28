@@ -90,7 +90,7 @@ def build_heartbeat_fusion_event(
     }
     return FusionEventV1.model_validate(
         {
-            "schema_version": record.get("schema_version", "v1"),
+            "schema_version": record.get("schema_version") or "1.0.0",
             "site_id": record["site_id"],
             "area_id": record.get("area_id", area_id),
             "source_id": record["source_id"],
