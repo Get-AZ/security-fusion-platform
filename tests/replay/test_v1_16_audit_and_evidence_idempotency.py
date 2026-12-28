@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import os
 import pytest
 
@@ -10,14 +10,16 @@ from fusion_engine.rules.v1_badge_motion import FusedAlertDraft
 
 
 def _event(seq: int) -> FusionEventV1:
+    base = datetime(2026, 12, 28, 10, 0, 0, tzinfo=timezone.utc)
+    offset = timedelta(seconds=seq - 200)
     return FusionEventV1(
         site_id="site-gardena-1",
         area_id="lobby-north",
         source_id="pacs-door-1",
         kind=EventKind.ACCESS_CONTROL,
         source_seq=seq,
-        event_ts=datetime(2026, 12, 28, 10, 0, seq, tzinfo=timezone.utc),
-        ingested_ts=datetime(2026, 12, 28, 10, 0, seq + 1, tzinfo=timezone.utc),
+        event_ts=base + offset,
+        ingested_ts=base + offset + timedelta(seconds=1),
         source_health=SourceHealth.OK,
     )
 
