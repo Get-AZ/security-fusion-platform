@@ -1,3 +1,4 @@
+# fusion_engine/rules/v1_badge_motion.py
 from __future__ import annotations
 
 import hashlib
@@ -30,7 +31,7 @@ class BadgeMotionRuleV1:
     version = "1.0.0"
 
     def __init__(self, window_seconds: int = 30) -> None:
-        self.window = timedelta(seconds=window_seconds)
+        self.window = timedelta(seconds=window_seconds)  # Max allowed gap using event_ts
 
     def evaluate(
         self,
@@ -47,6 +48,7 @@ class BadgeMotionRuleV1:
 
         for badge in access_events:
             for motion in video_events:
+                # Only fuse observations from the same simulated site and physical area.
                 if badge.site_id != motion.site_id or badge.area_id != motion.area_id:
                     continue
                 if abs(badge.event_ts - motion.event_ts) > self.window:
@@ -58,6 +60,7 @@ class BadgeMotionRuleV1:
                 ).hexdigest()
                 alert_id = f"ALT-{corr_key[:12]}"
 
+                # Flag incomplete evidence if any expected site feed is currently marked stale.
                 incomplete = bool(stale_sources) or (
                     badge.source_health.value != "ok" or motion.source_health.value != "ok"
                 )
