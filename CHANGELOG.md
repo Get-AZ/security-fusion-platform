@@ -1,3 +1,12 @@
+## [v1.18.2] - 2026-12-28
+- Recorded verified CI run `52281292945` sign-off in `commissioning/acceptance_matrix.md`, `commissioning/upgrade_rollback_drill.md`, and `commissioning/soak_lag_summary.md`.
+
+## [v1.18.0] - 2026-12-28
+- Added `commissioning/soak_lag_summary.md` for consumer-lag soak and recovery verification.
+
+## [v1.17.1] - 2026-12-28
+- Synced `CHANGELOG.md` through `v1.16.1` and added `commissioning/upgrade_rollback_drill.md`.
+
 ## [v1.16.1] - 2026-12-28
 - Fixed `ValueError` in `tests/replay/test_v1_16_audit_and_evidence_idempotency.py` by computing `event_ts` via `timedelta`.
 
