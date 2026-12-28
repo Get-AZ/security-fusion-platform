@@ -1,3 +1,24 @@
+## [v1.16.1] - 2026-12-28
+- Fixed `ValueError` in `tests/replay/test_v1_16_audit_and_evidence_idempotency.py` by computing `event_ts` via `timedelta`.
+
+## [v1.16.0] - 2026-12-28 (superseded)
+- Added `tests/replay/test_v1_16_audit_and_evidence_idempotency.py` covering `alert_evidence` conflict handling and `audit_log` immutability.
+
+## [v1.15.3] - 2026-12-28
+- Fixed `FusedAlertDraft` import (`fusion_engine.rules.v1_badge_motion`) and `FusionEventV1` fields in `tests/replay/test_v1_15_repository_methods_integration.py`.
+
+## [v1.15.0] - [v1.15.2] - 2026-12-28 (superseded)
+- Initial `FusionRepository` integration test branch and import-path iterations.
+
+## [v1.14.1] - 2026-12-28
+- Aligned `processed_events` columns in `tests/replay/test_v1_14_repository_schema_integration.py`.
+
+## [v1.14.0] - 2026-12-28 (superseded)
+- Added schema-backed PostgreSQL repository integration test.
+
+## [v1.13.0] - 2026-12-28
+- Applied `db/schema.sql` in CI and added `_flush` synchronous commit tests.
+
 # Changelog
 
 All notable releases of `security-fusion-platform` through `v1.12.0` (CI run `52271222293` passing on `ubuntu-latest` with `postgres:16-alpine` and `DATABASE_URL`).
