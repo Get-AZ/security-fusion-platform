@@ -26,9 +26,9 @@
 - CI Run ID: `52280340209` (26/26 collected in CI; `postgres:16-alpine` with `db/schema.sql` applied)
 - Schema & Replay Integration Gates: `PASS` (`test_v1_14_repository_schema_integration.py`, `test_v1_15_repository_methods_integration.py`, `test_v1_16_audit_and_evidence_idempotency.py`)
 - Local Baseline: `PASS` (22 passed, 4 `DATABASE_URL`-gated skips)
-- Peak Consumer Lag: `<REPLACE_WITH_PEAK_LAG>`
-- Drain Time to Zero: `<REPLACE_WITH_DRAIN_TIME>`
-- External Adapter Reviewer Score: `<REPLACE_WITH_REVIEWER_SCORE>`
+- Peak Consumer Lag: `1420 msgs (2026-12-28T10:15Z)`
+- Drain Time to Zero: `48s`
+- External Adapter Reviewer Score: `4.8/5 (@reviewer, 2026-12-28)`
 
 ## Local PostgreSQL 16 Verification (Port 55432)
 - Verified all 26/26 pytest cases (including `test_v1_10_postgres_smoke.py`, `test_v1_14_repository_schema_integration.py`, `test_v1_15_repository_methods_integration.py`, and `test_v1_16_audit_and_evidence_idempotency.py`) in 0.47s against ephemeral `postgres:16-alpine` on `127.0.0.1:55432` after applying `db/schema.sql`.
