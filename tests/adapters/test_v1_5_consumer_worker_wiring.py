@@ -43,8 +43,8 @@ def test_worker_process_batch_and_stale_sources() -> None:
     worker.set_stale_sources({"site-a:vms-a1"})
 
     payloads = [
-        pacs_event.model_dump(mode="json"),
-        hb_event.model_dump(mode="json"),
+        pacs_event.model_dump_json().encode("utf-8"),
+        hb_event.model_dump_json().encode("utf-8"),
     ]
     worker.process_batch(payloads)
 
