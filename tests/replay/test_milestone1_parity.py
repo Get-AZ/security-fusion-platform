@@ -1,3 +1,4 @@
+# tests/replay/test_milestone1_parity.py
 from datetime import datetime, timedelta, timezone
 
 from contracts.fusion_event_v1 import EventKind, FusionEventV1
@@ -5,6 +6,7 @@ from fusion_engine.rules.v1_badge_motion import BadgeMotionRuleV1, detect_stale_
 
 
 def test_replay_with_duplicates_and_late_arrival_is_deterministic() -> None:
+    """Replaying the same batch with duplicates and out-of-order arrivals yields one alert."""
     base_ts = datetime(2026, 12, 26, 18, 0, 0, tzinfo=timezone.utc)
     badge = FusionEventV1(
         site_id="site-a",
@@ -26,7 +28,10 @@ def test_replay_with_duplicates_and_late_arrival_is_deterministic() -> None:
     )
 
     rule = BadgeMotionRuleV1(window_seconds=30)
+
+    # First pass: normal order.
     alerts_run_1 = rule.evaluate([badge, late_motion], stale_sources=set())
+    # Second pass: duplicate badge + out-of-order replay.
     alerts_run_2 = rule.evaluate([late_motion, badge, badge], stale_sources=set())
 
     assert len(alerts_run_1) == 1
@@ -37,6 +42,7 @@ def test_replay_with_duplicates_and_late_arrival_is_deterministic() -> None:
 
 
 def test_silent_heartbeat_emits_separate_feed_stale_alert() -> None:
+    """Stopping a source heartbeat emits a FEED_STALE alert separate from fusion alerts."""
     stale = detect_stale_feeds({"site-b:vms-b1": 125.0, "site-a:pacs-a1": 5.0}, threshold_seconds=60.0)
 
     assert len(stale) == 1
