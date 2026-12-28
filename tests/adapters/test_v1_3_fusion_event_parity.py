@@ -34,5 +34,5 @@ def test_pacs_and_heartbeat_fusion_event_parity_and_dedup() -> None:
 
     rule = BadgeMotionRuleV1(window_seconds=60)
     duplicate_events = [pacs_event, normalize_pacs_event(raw), hb_event]
-    alerts = rule.evaluate(duplicate_events)
+    alerts = rule.evaluate(duplicate_events, set())
     assert alerts == []
