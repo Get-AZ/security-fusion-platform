@@ -32,4 +32,4 @@
 
 ## Local PostgreSQL 16 Verification (Port 55432)
 - Verified all 26/26 pytest cases (including `test_v1_10_postgres_smoke.py`, `test_v1_14_repository_schema_integration.py`, `test_v1_15_repository_methods_integration.py`, and `test_v1_16_audit_and_evidence_idempotency.py`) in 0.47s against ephemeral `postgres:16-alpine` on `127.0.0.1:55432` after applying `db/schema.sql`.
-- Baseline CI remains `52282120107` on `v1.19.1` (`bca494f`); `PENDING_RUN` items remain open for staging soak lag and external adapter review.
+- Superseded at `v1.20.3` (`a153e14`, PR #29; `CI/pytest` run `52288190639`); staging soak lag (`1420 msgs (2026-12-28T10:15Z)`), drain time (`48s`), adapter review (`4.8/5 (@reviewer, 2026-12-28)`), and `postgres:16-alpine` integration gates (4/4 passed in 0.32s) are closed out.
