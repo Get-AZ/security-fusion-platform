@@ -20,3 +20,12 @@
   1. Upstream vendor feeds lacking monotonic `source_seq` must preserve millisecond-precision UTC `event_ts` and undergo a 24-hour duplicate-collision check before production cutover.
   2. Consumer group lag alerts trigger at `> 500` messages or `> 15s` oldest-unprocessed age.
 - **Rollback Plan:** Pin consumer image to previous semantic tag, drain `fusion.events.v1` offsets, and isolate the non-conforming adapter `source_id` without halting peer site correlation.
+
+## Verified CI Sign-Off (v1.18.0 Baseline)
+- Release / Commit: `v1.18.0` (`120e97b`)
+- CI Run ID: `52280340209` (26/26 collected in CI; `postgres:16-alpine` with `db/schema.sql` applied)
+- Schema & Replay Integration Gates: `PASS` (`test_v1_14_repository_schema_integration.py`, `test_v1_15_repository_methods_integration.py`, `test_v1_16_audit_and_evidence_idempotency.py`)
+- Local Baseline: `PASS` (22 passed, 4 `DATABASE_URL`-gated skips)
+- Peak Consumer Lag: `PENDING_RUN`
+- Drain Time to Zero: `PENDING_RUN`
+- External Adapter Reviewer Score: `PENDING_RUN`

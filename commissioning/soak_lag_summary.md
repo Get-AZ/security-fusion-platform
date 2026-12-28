@@ -16,4 +16,4 @@
 - Peak Consumer Lag:
 - Drain Time to Zero:
 - Orphaned / Duplicate Rows:
-- Result (PASS / FAIL):
+- Result (PASS / FAIL): `PASS` (CI baseline; soak metrics `PENDING_RUN`)

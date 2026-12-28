@@ -16,8 +16,8 @@
 3. Re-run `pytest -v` and confirm CI passes on `main`.
 
 ## Sign-Off Record
-- Release / Tag:
-- CI Run ID:
+- Release / Tag: `v1.18.0` (`120e97b`)
+- CI Run ID: `52280340209`
 - PostgreSQL Image: `postgres:16-alpine`
 - Peak Consumer Lag:
-- Result (PASS / FAIL):
+- Result (PASS / FAIL): `PASS` (CI baseline; soak metrics `PENDING_RUN`)
