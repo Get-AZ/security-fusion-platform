@@ -58,3 +58,50 @@ def normalize_pacs_record(raw: dict[str, Any]) -> dict[str, Any]:
         "source_health": source_health,
         "payload": payload,
     }
+
+from contracts.fusion_event_v1 import EventKind, FusionEventV1, SourceHealth
+
+
+def _parse_source_health(value: object) -> SourceHealth:
+    if isinstance(value, SourceHealth):
+        return value
+    if isinstance(value, str):
+        normalized = value.strip().upper()
+        if normalized in SourceHealth.__members__:
+            return SourceHealth[normalized]
+    return SourceHealth.OK
+
+
+def normalize_pacs_event(raw: dict[str, object]) -> FusionEventV1:
+    """Validate a raw badge-reader payload into a FusionEventV1 model."""
+    record = normalize_pacs_record(raw)
+    payload = {
+        k: v
+        for k, v in record.items()
+        if k
+        not in {
+            "schema_version",
+            "site_id",
+            "area_id",
+            "source_id",
+            "kind",
+            "source_seq",
+            "event_ts",
+            "ingested_ts",
+            "source_health",
+        }
+    }
+    return FusionEventV1.model_validate(
+        {
+            "schema_version": record.get("schema_version", "v1"),
+            "site_id": record["site_id"],
+            "area_id": record.get("area_id", "edge-ops"),
+            "source_id": record["source_id"],
+            "kind": EventKind.ACCESS_CONTROL,
+            "source_seq": record.get("source_seq"),
+            "event_ts": record["event_ts"],
+            "ingested_ts": record.get("ingested_ts", record["event_ts"]),
+            "source_health": _parse_source_health(record.get("source_health")),
+            "payload": payload,
+        }
+    )
