@@ -1,22 +1,24 @@
+from datetime import datetime, timezone
 import os
 import pytest
 
 psycopg = pytest.importorskip("psycopg")
 
-from contracts.fusion_event_v1 import EventKind, FusionEventV1
+from contracts.fusion_event_v1 import EventKind, FusionEventV1, SourceHealth
 from fusion_engine.repository import FusionRepository
-from fusion_engine.rules import FusedAlertDraft
+from fusion_engine.rules.v1_badge_motion import FusedAlertDraft
 
 
 def _build_event() -> FusionEventV1:
     return FusionEventV1(
         site_id="site-gardena-1",
+        area_id="lobby-north",
         source_id="pacs-door-1",
-        kind=EventKind.PACS_EVENT,
+        kind=EventKind.ACCESS_CONTROL,
         source_seq=101,
-        event_ts="2026-12-28T10:00:00Z",
-        ingested_ts="2026-12-28T10:00:01Z",
-        source_health="healthy",
+        event_ts=datetime(2026, 12, 28, 10, 0, 0, tzinfo=timezone.utc),
+        ingested_ts=datetime(2026, 12, 28, 10, 0, 1, tzinfo=timezone.utc),
+        source_health=SourceHealth.OK,
     )
 
 
