@@ -1,6 +1,7 @@
 from unittest.mock import MagicMock
 import pytest
 
+import fusion_engine.consumer as consumer_mod
 from fusion_engine.consumer import FusionConsumerConfig, FusionConsumerWorker
 
 
@@ -12,35 +13,65 @@ def _make_config() -> FusionConsumerConfig:
     )
 
 
-def test_worker_run_commits_offsets_and_closes_on_stop(monkeypatch):
+def _make_msg(error=None, value: bytes = b"{}") -> MagicMock:
+    msg = MagicMock()
+    msg.error.return_value = error
+    msg.value.return_value = value
+    return msg
+
+
+def test_worker_run_flushes_on_batch_size_and_closes_on_interrupt(monkeypatch):
     repo = MagicMock()
     worker = FusionConsumerWorker(_make_config(), repo=repo)
 
-    fake_msg = MagicMock()
-    fake_msg.error.return_value = None
-    fake_msg.value.return_value = b"{}"
+    m1 = _make_msg(value=b'{"id":1}')
+    m2 = _make_msg(value=b'{"id":2}')
+    eof_err = MagicMock()
+    eof_err.code.return_value = consumer_mod.KafkaError._PARTITION_EOF
+    m_eof = _make_msg(error=eof_err)
 
     fake_consumer = MagicMock()
-    calls = {"count": 0}
+    fake_consumer.poll.side_effect = [m1, m2, m_eof, KeyboardInterrupt()]
 
-    def _poll(timeout):
-        calls["count"] += 1
-        if calls["count"] == 1:
-            return fake_msg
-        worker._running = False
-        return None
+    monkeypatch.setattr(consumer_mod, "Consumer", MagicMock(return_value=fake_consumer))
+    flush_calls = []
 
-    fake_consumer.poll.side_effect = _poll
-    monkeypatch.setattr(worker, "process_batch", MagicMock(return_value=1))
+    def _fake_flush(consumer, buffer):
+        flush_calls.append(list(buffer))
 
-    worker._running = True
-    worker._consumer = fake_consumer
+    monkeypatch.setattr(worker, "_flush", _fake_flush)
 
-    if hasattr(worker, "run"):
-        try:
-            worker.run(max_iterations=2)
-        except TypeError:
-            # Fallback if run() takes no arguments and relies on poll/stop hook.
-            pytest.skip("FusionConsumerWorker.run() signature differs from max_iterations hook")
+    worker.run(poll_timeout_s=0.01, batch_size=2)
 
-    assert fake_consumer.commit.called or fake_consumer.close.called
+    fake_consumer.subscribe.assert_called_once_with(["fusion.events.v1"])
+    assert len(flush_calls) == 1
+    assert flush_calls[0] == [m1, m2]
+    fake_consumer.close.assert_called_once()
+
+
+def test_worker_run_flushes_partial_buffer_on_interrupt_and_raises_fatal_error(monkeypatch):
+    repo = MagicMock()
+    worker = FusionConsumerWorker(_make_config(), repo=repo)
+
+    m1 = _make_msg(value=b'{"id":1}')
+    fake_consumer = MagicMock()
+    fake_consumer.poll.side_effect = [m1, KeyboardInterrupt()]
+
+    monkeypatch.setattr(consumer_mod, "Consumer", MagicMock(return_value=fake_consumer))
+    flush_calls = []
+    monkeypatch.setattr(worker, "_flush", lambda c, b: flush_calls.append(list(b)))
+
+    worker.run(poll_timeout_s=0.01, batch_size=10)
+
+    assert flush_calls == [[m1]]
+    fake_consumer.close.assert_called_once()
+
+    fatal_err = MagicMock()
+    fatal_err.code.return_value = -999
+    bad_consumer = MagicMock()
+    bad_consumer.poll.return_value = _make_msg(error=fatal_err)
+    monkeypatch.setattr(consumer_mod, "Consumer", MagicMock(return_value=bad_consumer))
+
+    with pytest.raises(RuntimeError, match="Kafka consumer error"):
+        worker.run(poll_timeout_s=0.01, batch_size=10)
+    bad_consumer.close.assert_called_once()

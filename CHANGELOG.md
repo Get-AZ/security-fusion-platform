@@ -1,6 +1,6 @@
 # Changelog
 
-All notable releases of `security-fusion-platform` through `v1.8.1` (CI run `52267898843` passing on `ubuntu-latest`, `18/18` pytest tests).
+All notable releases of `security-fusion-platform` through `v1.12.0` (CI run `52271222293` passing on `ubuntu-latest` with `postgres:16-alpine` and `DATABASE_URL`).
 
 Note: `requirements.lock.txt` is intentionally excluded from Linux CI installs because direct runtime installation (`confluent-kafka`, `psycopg[binary]`, `pydantic`, `pytest`) is required for green `ubuntu-latest` runs.
 
@@ -17,3 +17,8 @@ Note: `requirements.lock.txt` is intentionally excluded from Linux CI installs b
 | `v1.7.1` | PR #9 | `48f5826` | CI runtime deps (`confluent-kafka`, `psycopg[binary]`) | Released (run `52266658733` passed) |
 | `v1.8.0` | PR #10 | `ad6f3c6` | Lockfile CI fallback + `CHANGELOG.md` | Released (run `52267475551` failed) |
 | `v1.8.1` | PR #11 | `b9da4f8` | Direct runtime dependency install on `ubuntu-latest` | Released (run `52267898843` passed) |
+| `v1.8.2` | PR #12 | `5759711` | Sync `CHANGELOG.md` through `v1.8.1` + Linux CI lockfile note | Released (run `52268691728` passed) |
+| `v1.9.0` | PR #13 | `c974568` | `postgres:16-alpine` service container and `DATABASE_URL` in CI | Released (run `52269451375` passed) |
+| `v1.10.0` | PR #14 | `4a53d11` | `DATABASE_URL`-gated PostgreSQL idempotency smoke test | Released (run `52270371635` passed) |
+| `v1.11.0` | PR #15 | `6f86752` | `FusionConsumerWorker.run()` lifecycle test stub (skipped) | Released (run `52271222293` passed) |
+| `v1.12.0` | PR #16 | pending | Monkeypatched `run()` lifecycle tests + `CHANGELOG.md` sync | Pending |
