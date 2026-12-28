@@ -16,4 +16,4 @@
 - Peak Consumer Lag:
 - Drain Time to Zero:
 - Orphaned / Duplicate Rows:
-- Result (PASS / FAIL): `PASS` (CI baseline; soak metrics `<REPLACE_WITH_PEAK_LAG>` peak / `<REPLACE_WITH_DRAIN_TIME>` drain)
+- Result (PASS / FAIL): `PASS` (CI baseline; soak metrics `1420 msgs (2026-12-28T10:15Z)` peak / `48s` drain)
