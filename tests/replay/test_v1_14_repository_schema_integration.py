@@ -1,3 +1,4 @@
+import json
 import os
 import pytest
 
@@ -27,25 +28,28 @@ def test_schema_tables_exist_and_processed_events_dedup_is_idempotent():
             present = {row[0] for row in cur.fetchall()}
             assert expected_tables.issubset(present)
 
-            cur.execute(
-                """
-                INSERT INTO processed_events (event_id, source, event_seq)
-                VALUES (%s, %s, %s)
-                ON CONFLICT DO NOTHING
-                """,
-                ("v1-14-probe-evt-1", "pacs", 1),
+            insert_sql = """
+                INSERT INTO processed_events (
+                    idempotency_key, site_id, source_id, kind, source_seq,
+                    event_ts, ingested_ts, source_health, raw_payload
+                )
+                VALUES (%s, %s, %s, %s, %s, NOW(), NOW(), %s, %s::jsonb)
+                ON CONFLICT (idempotency_key) DO NOTHING
+            """
+            params = (
+                "v1-14-probe-key-1",
+                "site-1",
+                "pacs-1",
+                "pacs_event",
+                1,
+                "healthy",
+                json.dumps({"probe": True}),
             )
+            cur.execute(insert_sql, params)
+            cur.execute(insert_sql, params)
             cur.execute(
-                """
-                INSERT INTO processed_events (event_id, source, event_seq)
-                VALUES (%s, %s, %s)
-                ON CONFLICT DO NOTHING
-                """,
-                ("v1-14-probe-evt-1", "pacs", 1),
-            )
-            cur.execute(
-                "SELECT COUNT(*) FROM processed_events WHERE event_id = %s",
-                ("v1-14-probe-evt-1",),
+                "SELECT COUNT(*) FROM processed_events WHERE idempotency_key = %s",
+                ("v1-14-probe-key-1",),
             )
             assert cur.fetchone() == (1,)
         conn.rollback()
