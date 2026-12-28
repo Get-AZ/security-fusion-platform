@@ -1,3 +1,5 @@
+## [v1.20.0] - 2026-12-28
+- Recorded 26/26 local PostgreSQL 16 verification (postgres:16-alpine, port 55432) in commissioning/acceptance_matrix.md; CI run `52283588878` passed.
 ## [v1.18.2] - 2026-12-28
 - Recorded verified CI run `52281292945` sign-off in `commissioning/acceptance_matrix.md`, `commissioning/upgrade_rollback_drill.md`, and `commissioning/soak_lag_summary.md`.
 
