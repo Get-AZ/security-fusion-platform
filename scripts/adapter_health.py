@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import argparse
 import json
@@ -72,7 +72,10 @@ def load_adapters(path: pathlib.Path) -> list[dict[str, Any]]:
             raise ValueError("JSON adapter file must contain a list.")
         return [item for item in data if isinstance(item, dict)]
     if raw.startswith("{"):
-        data = json.loads(raw)
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            data = None
         if isinstance(data, dict) and isinstance(data.get("adapters"), list):
             return [item for item in data["adapters"] if isinstance(item, dict)]
     records: list[dict[str, Any]] = []
