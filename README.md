@@ -1,3 +1,5 @@
+![Security Fusion Platform - From site telemetry to analyst decisions](assets/security-fusion-banner.jpg)
+
 
 # security-fusion-platform
 
