@@ -1,4 +1,4 @@
-![Security Fusion Platform - From site telemetry to analyst decisions](assets/security-fusion-banner.jpg)
+![Security Fusion Platform - From site telemetry to analyst decisions](assets/security-fusion-cover.webp)
 
 
 # security-fusion-platform
