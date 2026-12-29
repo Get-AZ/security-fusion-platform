@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -52,3 +52,5 @@ jobs:
           PYTHONPATH: .
           DATABASE_URL: postgresql://fusion:fusion_password@127.0.0.1:5432/fusion_test
         run: pytest -v
+      - name: Lint commissioning docs
+        run: python scripts/lint_commissioning_docs.py
